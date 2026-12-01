@@ -59,6 +59,7 @@ PRODUCT_PACKAGES += \
     Gboard \
     LiveWallpapersPicker \
     MikuHome \
+    MikuIcons \
     MikuSettings \
     MikuSystemUI \
     MUBB \
@@ -66,6 +67,9 @@ PRODUCT_PACKAGES += \
     PartnerBookmarksProvider \
     ThemePicker \
     ThemesStub
+
+PRODUCT_COPY_FILES += \
+    vendor/miku/apps/MikuIcons/LAWNICONS_LICENSE.txt:$(TARGET_COPY_OUT_PRODUCT)/etc/LAWNICONS_LICENSE.txt
 
 # Lineage AudioFX
 ifneq ($(TARGET_EXCLUDES_AUDIOFX),true)
