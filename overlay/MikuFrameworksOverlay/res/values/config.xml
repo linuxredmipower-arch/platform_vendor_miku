@@ -27,6 +27,9 @@
     -->
     <string name="config_wallpaperCropperPackage" translatable="false">com.android.wallpaper</string>
 
+    <!-- Default browser for the preinstalled Via (official CN package). -->
+    <string name="config_defaultBrowser" translatable="false">mark.via</string>
+
     <!-- Control the behavior when the user long presses the power button.
             0 - Nothing
             1 - Global actions menu
