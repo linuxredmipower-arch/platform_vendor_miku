@@ -66,7 +66,8 @@ PRODUCT_PACKAGES += \
     MULS_Dummy \
     PartnerBookmarksProvider \
     ThemePicker \
-    ThemesStub
+    ThemesStub \
+    Updater
 
 PRODUCT_COPY_FILES += \
     vendor/miku/apps/MikuIcons/LAWNICONS_LICENSE.txt:$(TARGET_COPY_OUT_PRODUCT)/etc/LAWNICONS_LICENSE.txt
