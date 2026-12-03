@@ -55,6 +55,8 @@ ifneq ($(TARGET_EXCLUDE_MUSIC_CENTER),true)
 PRODUCT_PACKAGES += MikuUIMusicCenter
 endif
 
+# MULS_Dummy intentionally omitted:
+# Music Center 2.4.x conflicts with the standalone Lyrics Stub.
 PRODUCT_PACKAGES += \
     Gboard \
     LiveWallpapersPicker \
@@ -63,7 +65,6 @@ PRODUCT_PACKAGES += \
     MikuSettings \
     MikuSystemUI \
     MUBB \
-    MULS_Dummy \
     PartnerBookmarksProvider \
     ThemePicker \
     ThemesStub \
