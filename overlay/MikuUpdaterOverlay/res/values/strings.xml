@@ -18,4 +18,6 @@
     <!-- Keep the prebuilt uwu Updater offline until a MikuUI OTA endpoint exists. -->
     <string name="official_release_url" translatable="false"></string>
     <string name="updater_server_url" translatable="false"></string>
+    <!-- Use the standard AOSP OTA staging directory, which init already creates. -->
+    <string name="download_path" translatable="false">/data/ota_package/</string>
 </resources>

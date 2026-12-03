@@ -11,20 +11,20 @@ the Settings "System update" entry is functional.
 
 ## Local update integration
 
-The Updater hardcodes its local OTA staging directory to
-`/data/uwuaosp_updates`. MikuUI integration therefore needs:
+The Updater normally stages local OTA files in `/data/ota_package`, the
+standard AOSP OTA directory already created by init with owner `system:cache`
+and mode `0770`. MikuUI integration therefore uses:
 
+- `MikuUpdaterOverlay`: override `download_path` to `/data/ota_package/`.
 - `device/miku/sepolicy/common/private/seapp_contexts`:
-  `org.uwuaosp.updater` mapped to the `updater_app` domain.
-- `device/miku/sepolicy/common/private/file_contexts`:
-  `/data/uwuaosp_updates` labeled `ota_package_file`.
+  map `org.uwuaosp.updater` to the `updater_app` domain (the app is
+  releasekey-signed, so the mapping must not require `seinfo=platform`).
 - `device/miku/sepolicy/common/private/updater_app.te`:
   permission to set `recovery_update_prop`.
-- `device/xiaomi/marble/rootdir/etc/init.marble.rc`:
-  create `/data/uwuaosp_updates` with mode `0770`, owner `system`, group `cache`.
 
-Without these, "Install local update" fails with
-`/data/uwuaosp_updates/localUpdate.zip: ENOENT`.
+No custom `/data/uwuaosp_updates` directory or vendor-init rule is needed.
+Without the overlay/seapp mapping, "Install local update" fails while opening
+`localUpdate.zip`.
 
 When MikuUI upstream ships a proper Updater, replace this prebuilt and its
 uwu-specific path/domain integration.
